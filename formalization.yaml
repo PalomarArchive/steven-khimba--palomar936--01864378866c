@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 936: four powerful-number finiteness results"
+  description: >-
+    A Lean 4 proof that each of 2^n - 1, 2^n + 1, n! - 1 and n! + 1 is
+    powerful for only finitely many natural-number indices.  One common
+    exceptional-height argument derives all four conclusions from the
+    finite-obstruction theorem in OpenAI's formalization of the abc
+    conjecture.
+  authors:
+    - "Steven Kearney"
+  responsible_maintainers:
+    - "Steven Kearney <steven@khimba.ai>"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 936"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+      - name: "Thomas Bloom"
+        role: "editor of the Erdős Problems database"
+    id: "https://www.erdosproblems.com/936"
+    type: "web post"
+    relationship: "formalizes"
+    note: >-
+      Source of the four problem statements.  The Lean target types were
+      checked separately by definitional equality against Formal Conjectures
+      commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+    author_endorsement: "not-contacted"
+
+  - title: "Powerful numbers and the ABC-conjecture"
+    authors:
+      - "David Cushing"
+      - "James Eldred Pascoe"
+    id: "arXiv:1611.01192"
+    type: "article"
+    location: "Theorem 4.1"
+    relationship: "adapts"
+    note: >-
+      Gives the conditional factorial-neighbour finiteness result.  The Lean
+      development uses a unified exceptional-height argument rather than a
+      line-by-line formalization of the article.
+    author_endorsement: "not-contacted"
+
+  - title: "Applications of the abc conjecture to powerful numbers"
+    authors:
+      - "CrowdMath"
+    id: "arXiv:2005.07321"
+    type: "article"
+    relationship: "adapts"
+    note: >-
+      Gives the conditional powers-of-two results.  The Lean development uses
+      a unified exceptional-height argument rather than a line-by-line
+      formalization of the article.
+    author_endorsement: "not-contacted"
+
+  - title: "The abc conjecture — December 11, 2026"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026"
+    type: "article and formal proof"
+    location: "Theorem D, section 1.3, and the Lean finite-obstruction theorem"
+    relationship: "adapts"
+    note: >-
+      The project imports the pinned Lean proof of the finite-obstruction
+      theorem and specializes its exceptional-height argument at eta = 1/4.
+      OpenAI describes the underlying mathematical manuscripts as outputs of
+      an unnamed internal model.
+    license: "Apache-2.0 (Lean sources)"
+    author_endorsement: "not-contacted"
+
+  - title: "Left to Solve reductions for Erdős Problem 936"
+    contributors:
+      - name: "NoahPuckett-IO"
+        role: "Lean proof contributor"
+      - name: "thatoneguy006"
+        role: "Lean proof contributor"
+      - name: "sebastianbachmaier"
+        role: "Lean proof contributor"
+    id: "https://github.com/lefttosolve2/open-math-agents/tree/e123e2b36501ac044cc3c7a538c70b62c26bad82"
+    type: "formal proof development"
+    relationship: "adapts"
+    note: >-
+      The elementary product and primorial arguments adapt proofs from the
+      factorial-add-one reduction tree at this revision.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/936.lean"
+    relationship: "adapts"
+    note: "The four submitted target types are compared with this pinned source."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "Pinned source of the proved finite-obstruction theorem used by the solution."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A25"
+    - "11D75"
+
+status:
+  scope: >-
+    All four yes-or-no questions in Erdős Problem 936.  The result is a formal
+    consequence of the included, pinned OpenAI finite-obstruction proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos936.erdos_936.variants.two_pow_add_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos936.erdos_936.variants.two_pow_sub_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos936.erdos_936.variants.factorial_add_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos936.erdos_936.variants.factorial_sub_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "OpenAI Codex (model version not recorded)"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex worked in a local Lean project with pinned Mathlib and OpenAI
+        proof sources.  Lake builds, statement-comparison checks and axiom
+        audits were used during development.
+      prompting_notes: >-
+        Steven Kearney directed the choice of problem, proof integration,
+        verification and release.  Codex developed and checked the unified
+        Lean derivation through an interactive agent workflow.  Complete
+        prompt transcripts are not included in the repository.
+      cost:
+        hardware: "API-backed model use and a local Apple Silicon Mac"
+  notes: >-
+    The available development record does not establish a reliable wall-time
+    or monetary-cost total, so neither is reported.
+
+fidelity:
+  divergences: >-
+    The four target statements match the pinned Formal Conjectures declarations
+    by definitional equality in a separate comparison.  The proof packages the
+    four source arguments into one common exceptional-height lemma and does not
+    attempt to preserve the exposition or intermediate lemmas of the papers.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Lean 4.34.1 checked the four declarations, and an axiom audit reported only
+    propext, Classical.choice and Quot.sound.  The Palomar submission process is
+    intended to provide independent mechanical and editorial review.
+
+alignment:
+  namespace: "Erdos936.erdos_936.variants"
+  statements:
+    - source: "Erdős 936: 2^n + 1 is powerful for only finitely many n"
+      lean: "Erdos936.erdos_936.variants.two_pow_add_one"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős 936: 2^n - 1 is powerful for only finitely many n"
+      lean: "Erdos936.erdos_936.variants.two_pow_sub_one"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős 936: n! + 1 is powerful for only finitely many n"
+      lean: "Erdos936.erdos_936.variants.factorial_add_one"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős 936: n! - 1 is powerful for only finitely many n"
+      lean: "Erdos936.erdos_936.variants.factorial_sub_one"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Steven Kearney used OpenAI Codex to develop and check this formalization.
+  OpenAI's pinned abc development supplies the finite-obstruction theorem.
+  The elementary arguments adapt Left to Solve contributions by
+  NoahPuckett-IO, thatoneguy006 and sebastianbachmaier.  The target definitions
+  come from the Formal Conjectures project.  Mathlib, Lean and all cited source
+  authors and contributors retain their respective credits.

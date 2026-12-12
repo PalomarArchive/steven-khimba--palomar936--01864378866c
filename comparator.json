@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos936.erdos_936.variants.two_pow_add_one",
+    "Erdos936.erdos_936.variants.two_pow_sub_one",
+    "Erdos936.erdos_936.variants.factorial_add_one",
+    "Erdos936.erdos_936.variants.factorial_sub_one"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
