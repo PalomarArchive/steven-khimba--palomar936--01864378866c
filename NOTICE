@@ -29,3 +29,4 @@ Earlier contributions
 Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
 published here under the same terms as above; any author who disagrees can ask for their file to be removed by
 opening an issue.
+The 4.35.0-rc2 port modifies the finite generation arguments in Arith/Place/Defs.lean and Schanuel/TensorHeight/{FiniteGeneration,Weights}.lean under OAI/NumberTheory/Transcendence.

@@ -63,8 +63,8 @@ sources:
     location: "Theorem D, section 1.3, and the Lean finite-obstruction theorem"
     relationship: "adapts"
     note: >-
-      The project imports the pinned Lean proof of the finite-obstruction
-      theorem and specializes its exceptional-height argument at eta = 1/4.
+      The project ports and imports the pinned Lean proof of the finite-obstruction
+      theorem and specializes its exceptional-height argument at eta = 1/4. See NOTICE for Mathlib compatibility changes.
       OpenAI describes the underlying mathematical manuscripts as outputs of
       an unnamed internal model.
     license: "Apache-2.0 (Lean sources)"

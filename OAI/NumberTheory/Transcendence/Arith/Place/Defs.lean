@@ -1,3 +1,4 @@
+-- Modified for Mathlib 4.35.0-rc2: use the unified finite generation API.
 module
 
 public import Mathlib.Topology.Algebra.Group.Units
@@ -83,11 +84,9 @@ def f : ℕ := v.asIdeal.inertiaDeg ℤ
 def deg : ℕ := v.e * v.f
 
 lemma e_pos : 0 < v.e := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
   exact Ideal.ramificationIdx_pos ..
 
 lemma f_pos : 0 < v.f := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
   exact Ideal.inertiaDeg_pos ..
 
 lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
