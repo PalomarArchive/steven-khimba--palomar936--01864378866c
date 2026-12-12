@@ -169,9 +169,9 @@ fidelity:
 review:
   status: "self-assessed"
   notes: >-
-    Lean 4.34.1 checked the four declarations, and an axiom audit reported only
+    The original Lean 4.34.1 build checked the four declarations, and an axiom audit reported only
     propext, Classical.choice and Quot.sound.  The Palomar submission process is
-    intended to provide independent mechanical and editorial review.
+    intended to check this port to Lean 4.35.0-rc2 independently.
 
 alignment:
   namespace: "Erdos936.erdos_936.variants"
